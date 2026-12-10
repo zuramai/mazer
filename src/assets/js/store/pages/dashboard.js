@@ -141,7 +141,7 @@ function renderTopProducts(ordersInRange) {
     $('#top-products').innerHTML = String(rows.length
         ? html`<ol class="rank-list">${rows.map(({ product, units, revenue }) => html`
             <li>
-                <span class="icon-tile bg-light-${colorFor(product.category)}"><i class="bi bi-${product.icon}" aria-hidden="true"></i></span>
+                <span class="icon-tile tint-${colorFor(product.category)}"><i class="bi bi-${product.icon}" aria-hidden="true"></i></span>
                 <div class="rank-main">
                     <div class="rank-title" title="${product.name}">${product.name}</div>
                     <small class="text-muted">${number(units)} sold · ${product.category}</small>

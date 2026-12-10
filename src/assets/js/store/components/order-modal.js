@@ -77,7 +77,7 @@ function body(order, { customersById, productsById }) {
         return html`<tr>
             <td>
                 <div class="d-flex align-items-center gap-2">
-                    <span class="icon-tile bg-light-primary"><i class="bi bi-${product.icon}" aria-hidden="true"></i></span>
+                    <span class="icon-tile tint-primary"><i class="bi bi-${product.icon}" aria-hidden="true"></i></span>
                     <div><div class="fw-semibold">${product.name}</div><div class="cell-sub">${product.sku}</div></div>
                 </div>
             </td>

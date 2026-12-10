@@ -28,7 +28,7 @@ export function statusBadge(status) {
 }
 
 export function avatar(name, size = '') {
-    return html`<span class="initials-avatar ${size} bg-light-${colorFor(name)}" aria-hidden="true">${initials(name)}</span>`
+    return html`<span class="initials-avatar ${size} tint-${colorFor(name)}" aria-hidden="true">${initials(name)}</span>`
 }
 
 /** Green/red chip with the % change, or a grey "n/a" when there is nothing fair to compare with. */

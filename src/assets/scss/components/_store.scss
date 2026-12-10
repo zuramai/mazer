@@ -237,6 +237,17 @@
     }
 }
 
+// ---- Soft colour tints -----------------------------------------------------------
+// Mazer's .bg-light-* turn into bright pastels in dark mode. These tints are a
+// see-through theme colour plus the matching "text-emphasis" colour, which
+// Bootstrap already tunes for each theme, so they read well on both.
+@each $name in (primary, success, info, warning, danger, secondary) {
+    .tint-#{$name} {
+        background-color: rgba(var(--bs-#{$name}-rgb), .14);
+        color: var(--bs-#{$name}-text-emphasis);
+    }
+}
+
 // ---- Initials avatar (no photos in the data) ----------------------------------
 .initials-avatar {
     width: 2.5rem;
@@ -342,6 +353,7 @@
         position: absolute;
         top: .6rem;
         left: .6rem;
+        font-size: .72rem; // do not inherit the 3rem icon size
     }
     .product-name {
         font-size: 1rem;
@@ -394,6 +406,9 @@
     border-radius: .5rem;
     min-height: 1rem;
 }
+
+// Page-level error box (only takes space when it has content).
+#page-alert:not(:empty) { margin-bottom: 1.5rem; }
 
 // Toasts sit above the sidebar on small screens.
 .store-toasts { z-index: 1090; }
