@@ -268,7 +268,8 @@ nothing scrolls sideways, and the chart shows fewer date labels.
 Colours come from Bootstrap CSS variables, so they follow the theme. Charts
 redraw their text and grid colours when the theme changes (a
 `MutationObserver` on `data-bs-theme`). In dark mode, brand-coloured text uses
-a lighter tint so it stays readable (6.5:1 contrast).
+a lighter tint so it stays readable: 5.9:1 contrast on cards and 6.5:1 on the
+page background (WCAG AA needs 4.5:1).
 
 **Accessibility.**
 - Table rows that open details can be reached with Tab and opened with
