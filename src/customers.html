@@ -1,0 +1,93 @@
+{% set title = 'Customers' %}
+{% set filename = 'customers.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Customers</h3>
+                <p class="text-subtitle text-muted">Who buys, how often, and how much.</p>
+            </div>
+            <div class="col-12 col-md-6 order-md-2 order-first">
+                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Customers</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <div id="page-alert"></div>
+
+    <section class="row" aria-label="Customer summary">
+        {% for stat in [
+            { id: 'total', label: 'Customers', icon: 'people-fill', color: 'brand' },
+            { id: 'new', label: 'New, last 30 days', icon: 'person-plus-fill', color: 'blue' },
+            { id: 'repeat', label: 'Repeat rate', icon: 'arrow-repeat', color: 'green' },
+            { id: 'ltv', label: 'Avg. lifetime value', icon: 'gem', color: 'orange' }
+        ] %}
+        <div class="col-6 col-xl-3">
+            <div class="card kpi-card card-stretch" id="stat-{{ stat.id }}">
+                <div class="card-body d-flex flex-column flex-sm-row gap-3 align-items-start">
+                    <div class="stats-icon {{ stat.color }}"><i class="bi bi-{{ stat.icon }}" aria-hidden="true"></i></div>
+                    <div class="flex-grow-1">
+                        <div class="kpi-label">{{ stat.label }}</div>
+                        <div class="kpi-value placeholder-glow" data-stat="value"><span class="placeholder col-8"></span></div>
+                        <div class="kpi-foot" data-stat="foot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="card">
+        <div class="card-header pb-3">
+            <div class="filter-pills" id="segment-filters" role="group" aria-label="Filter by segment">
+                <span class="placeholder-glow w-50"><span class="placeholder col-12" style="height: 2rem"></span></span>
+            </div>
+            <p class="small text-muted mt-2 mb-0" id="segment-rule" aria-live="polite">&nbsp;</p>
+        </div>
+        <div class="card-body">
+            <form class="row g-2 align-items-end mb-3" id="customer-filters" role="search">
+                <div class="col-12 col-md-7 col-lg-6">
+                    <label for="customer-search" class="form-label small text-muted mb-1">Search</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                        <input type="search" class="form-control" id="customer-search" placeholder="Name, email or city" autocomplete="off">
+                    </div>
+                </div>
+                <div class="col-12 col-md-5 col-lg-3">
+                    <label for="customer-country" class="form-label small text-muted mb-1">Country</label>
+                    <select class="form-select" id="customer-country">
+                        <option value="">All countries</option>
+                    </select>
+                </div>
+            </form>
+            <div id="customers-table">
+                <div class="placeholder-glow"><span class="placeholder skeleton-block w-100" style="height: 420px"></span></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Customer details, opened from a table row -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="customer-panel" aria-labelledby="customer-panel-title">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="customer-panel-title">Customer</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="customer-panel-body"></div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/js/store/pages/customers.js" type="module"></script>
+{% endblock %}

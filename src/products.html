@@ -1,0 +1,107 @@
+{% set title = 'Products' %}
+{% set filename = 'products.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Products</h3>
+                <p class="text-subtitle text-muted">Catalogue, stock levels and sales over the last 12 months.</p>
+            </div>
+            <div class="col-12 col-md-6 order-md-2 order-first">
+                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Products</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <div id="page-alert"></div>
+
+    <section class="row" aria-label="Inventory summary">
+        {% for stat in [
+            { id: 'count', label: 'Products', icon: 'box-seam', color: 'brand' },
+            { id: 'value', label: 'Inventory value', icon: 'cash-coin', color: 'green' },
+            { id: 'low', label: 'Low stock', icon: 'exclamation-triangle', color: 'orange' },
+            { id: 'out', label: 'Out of stock', icon: 'x-octagon', color: 'red' }
+        ] %}
+        <div class="col-6 col-xl-3">
+            <div class="card kpi-card card-stretch" id="stat-{{ stat.id }}">
+                <div class="card-body d-flex flex-column flex-sm-row gap-3 align-items-start">
+                    <div class="stats-icon {{ stat.color }}"><i class="bi bi-{{ stat.icon }}" aria-hidden="true"></i></div>
+                    <div class="flex-grow-1">
+                        <div class="kpi-label">{{ stat.label }}</div>
+                        <div class="kpi-value placeholder-glow" data-stat="value"><span class="placeholder col-8"></span></div>
+                        <div class="kpi-foot" data-stat="foot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="card">
+        <div class="card-body">
+            <form class="row g-2 align-items-end" id="product-filters" role="search">
+                <div class="col-12 col-lg-4">
+                    <label for="product-search" class="form-label small text-muted mb-1">Search</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                        <input type="search" class="form-control" id="product-search" placeholder="Name or SKU" autocomplete="off">
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <label for="product-category" class="form-label small text-muted mb-1">Category</label>
+                    <select class="form-select" id="product-category">
+                        <option value="">All categories</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <label for="product-stock" class="form-label small text-muted mb-1">Stock</label>
+                    <select class="form-select" id="product-stock">
+                        <option value="">Any stock</option>
+                        <option value="ok">In stock</option>
+                        <option value="low">Low stock</option>
+                        <option value="out">Out of stock</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-4 col-lg-3">
+                    <label for="product-sort" class="form-label small text-muted mb-1">Sort by</label>
+                    <select class="form-select" id="product-sort">
+                        <option value="revenue">Best selling (revenue)</option>
+                        <option value="price-asc">Price: low to high</option>
+                        <option value="price-desc">Price: high to low</option>
+                        <option value="rating">Rating</option>
+                        <option value="stock">Stock: lowest first</option>
+                        <option value="name">Name A–Z</option>
+                    </select>
+                </div>
+            </form>
+            <p class="small text-muted mt-3 mb-0" id="product-count" aria-live="polite">&nbsp;</p>
+        </div>
+    </section>
+
+    <section class="row" id="product-grid" aria-label="Products">
+        {% for i in range(0, 4) %}
+        <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+            <div class="card"><div class="card-body placeholder-glow">
+                <span class="placeholder skeleton-block w-100" style="height: 7.5rem"></span>
+                <span class="placeholder col-9 mt-3"></span><span class="placeholder col-5"></span>
+            </div></div>
+        </div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/js/store/pages/products.js" type="module"></script>
+{% endblock %}
