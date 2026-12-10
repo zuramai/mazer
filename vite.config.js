@@ -6,6 +6,7 @@ import nunjucks from 'vite-plugin-nunjucks'
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import sidebarItems from "./src/sidebar-items.json"
 import horizontalMenuItems from "./src/horizontal-menu-items.json"
+import mockApi from "./mock-api.js"
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,7 +31,9 @@ const getVariables = (mode) => {
     Object.keys(files).forEach((filename) => {
         if (filename.includes('layouts')) filename = `layouts/${filename}`
         variables[filename + '.html'] = {
-            web_title: "Mazer Admin Dashboard",
+            web_title: "Acme Store Admin",
+            brand_name: "Acme Store",
+            year: new Date().getFullYear(),
             sidebarItems,
             horizontalMenuItems,
             isDev: mode === 'development'
@@ -111,6 +114,8 @@ export default defineConfig((env) => ({
     base: './',
     root,
     plugins: [
+        // Mock REST API (/api/*) backed by the sample data.json. See mock-api.js.
+        mockApi({ dataFile: resolve(__dirname, 'src/assets/static/data/data.json') }),
         viteStaticCopy({
             targets: [
                 { src: normalizePath(resolve(__dirname, './src/assets/static')), dest: 'assets' },

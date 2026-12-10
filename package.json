@@ -10,7 +10,8 @@
     "rtl": "rtlcss -d \"dist/assets/compiled/css\" -e \".rtl.css\" && find . -type f -name '*.rtl.rtl.css' -delete",
     "prettify": "prettier --write \"dist/*.html\"",
     "zip": "bestzip template.zip dist/*",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "data": "node scripts/generate-data.mjs"
   },
   "author": "zuramai",
   "license": "MIT",
