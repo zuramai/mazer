@@ -20,10 +20,51 @@
             {% include "src/layouts/sidebar.html" %}
         </div>
         <div id="main">
-            <header class="mb-3">
-                <a href="#" class="burger-btn d-block d-xl-none">
+            <!-- Store top bar. The search form works without JS (it opens orders.html?q=...).
+                 User, notifications and the data-source badge are filled by assets/js/store/layout.js. -->
+            <header class="store-topbar navbar-top">
+                <a href="#" class="burger-btn d-block d-xl-none" aria-label="Open menu">
                     <i class="bi bi-justify fs-3"></i>
                 </a>
+                <form class="topbar-search d-none d-sm-block" action="orders.html" method="get" role="search">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="search" name="q" class="form-control" placeholder="Search orders or customers…"
+                            aria-label="Search orders or customers">
+                    </div>
+                </form>
+                <div class="topbar-actions">
+                    <span class="badge bg-light-secondary data-source-badge d-none" id="data-source-badge"
+                        title="Where the data on this page comes from"></span>
+                    <div class="dropdown">
+                        <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            aria-label="Notifications">
+                            <i class="bi bi-bell fs-5"></i>
+                            <span class="badge-dot d-none" id="notification-count"></span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end notification-dropdown" id="notification-menu">
+                            <li class="dropdown-header"><h6 class="mb-0">Notifications</h6></li>
+                            <li><span class="dropdown-item-text text-muted">Loading…</span></li>
+                        </ul>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" class="user-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+                            aria-label="Account menu">
+                            <div class="user-name text-end">
+                                <h6 class="mb-0" data-user="name">&nbsp;</h6>
+                                <p class="mb-0 text-sm text-muted" data-user="role">&nbsp;</p>
+                            </div>
+                            <span class="initials-avatar bg-light-primary" data-user="initials" aria-hidden="true"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header" data-user="email"></h6></li>
+                            <li><a class="dropdown-item" href="index.html"><i class="bi bi-grid me-2"></i>Dashboard</a></li>
+                            <li><a class="dropdown-item" href="orders.html"><i class="bi bi-receipt me-2"></i>Orders</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="auth-login.html"><i class="bi bi-box-arrow-left me-2"></i>Log out</a></li>
+                        </ul>
+                    </div>
+                </div>
             </header>
             {% block content %}{% endblock %}
             {% include '../partials/footer.html' %}
@@ -37,6 +78,7 @@
     {% else %}
     <script src="assets/compiled/js/app.js"></script>
     {% endif %}
+    <script src="assets/js/store/layout.js" type="module"></script>
 
     {% block js %}{% endblock %}
 </body>

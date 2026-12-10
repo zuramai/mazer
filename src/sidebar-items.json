@@ -1,12 +1,31 @@
 [
   {
-    "name": "Menu",
+    "name": "Store",
     "isTitle": true
   },
   {
     "name": "Dashboard",
     "url": "index.html",
     "icon": "grid-fill"
+  },
+  {
+    "name": "Orders",
+    "url": "orders.html",
+    "icon": "receipt"
+  },
+  {
+    "name": "Products",
+    "url": "products.html",
+    "icon": "box-seam-fill"
+  },
+  {
+    "name": "Customers",
+    "url": "customers.html",
+    "icon": "people-fill"
+  },
+  {
+    "name": "Mazer UI Kit",
+    "isTitle": true
   },
   {
     "name": "Components",
@@ -327,14 +346,14 @@
         "name": "JS Vector Map",
         "url": "ui-map-jsvectormap.html"
       },
-			{
-				"name": "Leaflet Map",
-				"url": "ui-map-leaflet.html"
-			},
-			{
-				"name": "OpenLayers Map",
-				"url": "ui-map-openlayers.html"
-			}
+      {
+        "name": "Leaflet Map",
+        "url": "ui-map-leaflet.html"
+      },
+      {
+        "name": "OpenLayers Map",
+        "url": "ui-map-openlayers.html"
+      }
     ]
   },
   {

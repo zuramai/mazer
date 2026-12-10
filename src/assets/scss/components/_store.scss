@@ -1,0 +1,399 @@
+// Acme Store components
+//
+// Styles for the store pages (dashboard, orders, products, customers) and the
+// shared top bar. This partial is imported from _mazer.scss, which is compiled
+// twice: once for light mode and once inside html[data-bs-theme="dark"] with
+// $dark-mode: true. Colours come from Bootstrap CSS variables, so most rules
+// work in both themes without a dark-only copy.
+
+// ---- Sidebar brand -----------------------------------------------------------
+.sidebar-wrapper .brand {
+    // Must fit next to the theme switch in 236px (sidebar 300px minus padding).
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: $headings-color;
+    font-weight: 800;
+    font-size: 1.15rem;
+    line-height: 1;
+    white-space: nowrap;
+
+    .brand-mark {
+        width: 1.9rem;
+        height: 1.9rem;
+        border-radius: .55rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, tint-color($primary, 15%), shade-color($primary, 15%));
+        color: #fff;
+        font-size: 1.05rem;
+        box-shadow: 0 4px 10px rgba($primary, .35);
+
+        .bi::before { vertical-align: -.1em; }
+    }
+
+    .brand-accent { color: $primary; }
+    @if $dark-mode {
+        .brand-accent { color: tint-color($primary, 40%); }
+    }
+}
+
+// ---- Top bar -----------------------------------------------------------------
+.store-topbar {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.75rem;
+
+    .burger-btn { margin-right: .25rem; }
+
+    .topbar-search {
+        flex: 1 1 auto;
+        max-width: 26rem;
+        .form-control { border-left: 0; }
+        .input-group-text { background-color: var(--bs-body-bg); }
+    }
+
+    .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        margin-left: auto;
+    }
+
+    .icon-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        color: var(--bs-secondary-color);
+        background: transparent;
+        border: 0;
+        &:hover, &:focus-visible, &[aria-expanded="true"] {
+            background-color: rgba(var(--bs-primary-rgb), .1);
+            color: var(--bs-primary-text-emphasis);
+        }
+        .badge-dot {
+            position: absolute;
+            top: .3rem;
+            right: .3rem;
+            min-width: 1.1rem;
+            height: 1.1rem;
+            padding: 0 .3rem;
+            border-radius: 1rem;
+            font-size: .65rem;
+            line-height: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            background-color: var(--bs-danger);
+        }
+    }
+
+    .user-toggle {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        color: inherit;
+        .user-name { line-height: 1.2; }
+    }
+
+    .notification-dropdown {
+        width: min(22rem, calc(100vw - 2rem));
+        padding-bottom: 0;
+        .notification-item { white-space: normal; }
+        .notification-icon {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            i { font-size: 1.1rem; }
+        }
+    }
+
+    // Phones: hide the long user label and let search take the space.
+    @media (max-width: 575.98px) {
+        .user-name { display: none; }
+        .data-source-badge { display: none; }
+    }
+}
+
+// ---- Page header with actions ----------------------------------------------
+.page-heading .page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+    justify-content: flex-start;
+    @media (min-width: 768px) { justify-content: flex-end; }
+}
+
+// ---- Equal-height cards in a row -------------------------------------------------
+// Bootstrap columns already stretch; the card fills its column minus Mazer's
+// 2.2rem card bottom margin, so cards side by side line up at the bottom.
+.card.card-stretch { height: calc(100% - 2.2rem); }
+
+// ---- KPI cards ---------------------------------------------------------------
+.kpi-card {
+    .card-body { padding: 1.4rem 1.5rem; }
+    .kpi-label {
+        font-size: .875rem;
+        font-weight: 600;
+        color: var(--bs-secondary-color);
+        margin-bottom: .2rem;
+    }
+    .kpi-value {
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin-bottom: .35rem;
+        color: var(--bs-emphasis-color);
+        word-break: break-word;
+    }
+    .kpi-foot {
+        font-size: .8rem;
+        color: var(--bs-secondary-color);
+    }
+    .stats-icon { float: none; flex-shrink: 0; margin: 0; }
+}
+
+.trend {
+    display: inline-flex;
+    align-items: center;
+    gap: .15rem;
+    padding: .1rem .45rem;
+    border-radius: 1rem;
+    font-size: .75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    &.trend-up { color: var(--bs-success-text-emphasis); background-color: var(--bs-success-bg-subtle); }
+    &.trend-down { color: var(--bs-danger-text-emphasis); background-color: var(--bs-danger-bg-subtle); }
+    &.trend-flat { color: var(--bs-secondary-color); background-color: var(--bs-secondary-bg); }
+}
+
+// Brand-coloured stat icon, next to Mazer's purple/blue/green/red ones.
+.stats-icon.brand { background-color: $primary; }
+.stats-icon.orange { background-color: #ffa26b; }
+
+// ---- Charts ------------------------------------------------------------------
+.chart-box { min-height: 320px; }
+.chart-box-sm { min-height: 260px; }
+
+// ---- Lists inside cards --------------------------------------------------------
+.rank-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    > li {
+        display: flex;
+        align-items: center;
+        gap: .85rem;
+        padding: .7rem 0;
+        & + li { border-top: 1px solid var(--bs-border-color); }
+    }
+    .rank-main { flex: 1 1 auto; min-width: 0; }
+    .rank-title {
+        font-weight: 600;
+        color: var(--bs-emphasis-color);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .rank-value { font-weight: 700; text-align: right; white-space: nowrap; }
+}
+
+.icon-tile {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: .6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.15rem;
+}
+
+.progress.progress-thin {
+    height: .4rem;
+    border-radius: 1rem;
+    // A track that works on light and dark cards (Mazer's default is near-white).
+    background-color: rgba(var(--bs-body-color-rgb), .12);
+}
+
+// Radial "of target" chart: SVG text follows the theme instead of the series colour.
+#chart-target {
+    .apexcharts-datalabel-label { fill: var(--bs-secondary-color); }
+    .apexcharts-datalabel-value { fill: var(--bs-emphasis-color); }
+}
+
+// In dark mode, outline-primary text in the raw brand colour is only 2.9:1 on
+// the dark background. Use the lighter brand tint (6.5:1) instead.
+@if $dark-mode {
+    .btn-outline-primary {
+        --bs-btn-color: #{tint-color($primary, 40%)};
+        --bs-btn-border-color: #{tint-color($primary, 20%)};
+    }
+}
+
+// ---- Initials avatar (no photos in the data) ----------------------------------
+.initials-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: .85rem;
+    letter-spacing: .02em;
+    &.sm { width: 2rem; height: 2rem; font-size: .72rem; }
+    &.lg { width: 4rem; height: 4rem; font-size: 1.25rem; }
+}
+
+// ---- Data table component ------------------------------------------------------
+.data-table {
+    table { margin-bottom: 0; }
+    th { white-space: nowrap; }
+    .sort-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        font-weight: 700;
+        color: inherit;
+        .bi { opacity: .35; font-size: .8em; }
+        &:hover .bi, &.is-sorted .bi { opacity: 1; }
+        &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; border-radius: .2rem; }
+    }
+    tbody tr.is-clickable {
+        cursor: pointer;
+        &:focus-visible {
+            outline: 2px solid var(--bs-primary);
+            outline-offset: -2px;
+        }
+    }
+    td { vertical-align: middle; }
+    // Mazer's .table-lg uses 1.3rem padding, which pushes the last column off a phone screen.
+    @media (max-width: 575.98px) {
+        .table.table-lg tr td, .table.table-lg tr th { padding: .85rem .4rem; }
+        .badge .bi { display: none; } // the label alone is enough on a phone
+    }
+    .cell-sub {
+        font-size: .8rem;
+        color: var(--bs-secondary-color);
+    }
+}
+
+.data-table-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding-top: 1rem;
+    .pagination { margin-bottom: 0; flex-wrap: wrap; }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--bs-secondary-color);
+    .bi { font-size: 2.25rem; display: block; margin-bottom: .5rem; opacity: .6; }
+}
+
+// ---- Filter pills (order status tabs) ----------------------------------------
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    .btn { border-radius: 2rem; font-weight: 600; }
+    .count {
+        display: inline-block;
+        min-width: 1.6rem;
+        margin-left: .35rem;
+        padding: 0 .4rem;
+        border-radius: 1rem;
+        font-size: .75rem;
+        background-color: rgba(var(--bs-body-color-rgb), .1);
+    }
+    .btn-primary .count { background-color: rgba(255, 255, 255, .25); }
+}
+
+// ---- Product cards ---------------------------------------------------------------
+.product-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+    &:hover { transform: translateY(-2px); }
+    .product-media {
+        height: 7.5rem;
+        border-radius: .75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        position: relative;
+    }
+    .product-media .badge {
+        position: absolute;
+        top: .6rem;
+        left: .6rem;
+    }
+    .product-name {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: .15rem;
+        color: var(--bs-emphasis-color);
+    }
+    .product-price { font-size: 1.15rem; font-weight: 800; color: var(--bs-emphasis-color); }
+    .rating { color: #f5a524; font-size: .85rem; white-space: nowrap; }
+    .product-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .5rem;
+        font-size: .8rem;
+        > div { background-color: var(--bs-tertiary-bg); border-radius: .5rem; padding: .45rem .6rem; }
+        strong { display: block; font-size: .95rem; color: var(--bs-emphasis-color); }
+    }
+}
+
+// ---- Order details modal -------------------------------------------------------
+.order-summary-table td { padding: .35rem 0; }
+.status-steps {
+    display: flex;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    li {
+        flex: 1;
+        text-align: center;
+        font-size: .72rem;
+        font-weight: 600;
+        color: var(--bs-secondary-color);
+        &::before {
+            content: "";
+            display: block;
+            height: .3rem;
+            border-radius: 1rem;
+            margin-bottom: .35rem;
+            background-color: var(--bs-secondary-bg);
+        }
+        &.done { color: var(--bs-emphasis-color); }
+        &.done::before { background-color: var(--bs-primary); }
+    }
+}
+
+// ---- Loading skeletons -----------------------------------------------------------
+.skeleton-block {
+    display: block;
+    border-radius: .5rem;
+    min-height: 1rem;
+}
+
+// Toasts sit above the sidebar on small screens.
+.store-toasts { z-index: 1090; }

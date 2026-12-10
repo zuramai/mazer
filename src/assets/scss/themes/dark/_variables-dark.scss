@@ -15,7 +15,7 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: $primary
     ),
     secondary: (
         text-color: #383d41,
@@ -47,7 +47,8 @@ $alert-colors: (
     ),
 );
 
-$primary-text-dark:                 $blue-300 !default;
+// Lighter brand tint for text on dark backgrounds (6.5:1 on #151521).
+$primary-text-dark:                 tint-color($primary, 40%) !default;
 $secondary-text-dark:               $gray-300 !default;
 $success-text-dark:                 $green-300 !default;
 $info-text-dark:                    $cyan-300 !default;
@@ -56,7 +57,7 @@ $danger-text-dark:                  $red-300 !default;
 $light-text-dark:                   $gray-100 !default;
 $dark-text-dark:                    $gray-300 !default;
 
-$primary-bg-subtle-dark:            $blue-900 !default;
+$primary-bg-subtle-dark:            shade-color($primary, 80%) !default;
 $secondary-bg-subtle-dark:          $gray-900 !default;
 $success-bg-subtle-dark:            $green-900 !default;
 $info-bg-subtle-dark:               $cyan-900 !default;
@@ -65,7 +66,7 @@ $danger-bg-subtle-dark:             $red-900 !default;
 $light-bg-subtle-dark:              $gray-800 !default;
 $dark-bg-subtle-dark:               mix($gray-800, $black) !default;
 
-$primary-border-subtle-dark:        $blue-700 !default;
+$primary-border-subtle-dark:        shade-color($primary, 40%) !default;
 $secondary-border-subtle-dark:      $gray-700 !default;
 $success-border-subtle-dark:        $green-700 !default;
 $info-border-subtle-dark:           $cyan-800 !default;
@@ -85,8 +86,8 @@ $emphasis-color-dark:               $white !default;
 $border-color-dark:                 $gray-700 !default;
 $border-color-translucent-dark:     rgba($white, .15) !default;
 $headings-color-dark:               #fff !default;
-$link-color-dark:                   $blue-300 !default;
-$link-hover-color-dark:             $blue-200 !default;
+$link-color-dark:                   tint-color($primary, 40%) !default;
+$link-hover-color-dark:             tint-color($primary, 60%) !default;
 $code-color-dark:                   $pink-300 !default;
 
 
@@ -129,7 +130,7 @@ $page-auth-right-bg:    linear-gradient(90deg, #151521, #151521) !default;
 $page-error-bg:         $body-bg;
 
 
-$link-color:                              $primary;
+$link-color:                              tint-color($primary, 40%);
 $link-shade-percentage:                   -20%;
 $link-hover-color:                        shift-color($link-color, $link-shade-percentage);
 
@@ -272,7 +273,7 @@ $list-group-bg:                     #151521;
 $list-group-hover-bg:               #101113;
 $list-group-border-color:           rgba($black, .125);
 $list-group-active-color:           $white;
-$list-group-active-bg:              #435ebe;
+$list-group-active-bg:              $primary;
 $list-group-active-border-color:    $list-group-active-bg;
 $list-group-disabled-color:         $black;
 $list-group-action-color:           $gray-700;
@@ -311,7 +312,7 @@ $horizontal-navbar-bg: #22223c;
 $horizontal-submenu-bg: #191926;
 $horizontal-submenu-link-color: #9899ac;
 $horizontal-submenu-link-hover-bg: #1b1b28;
-$horizontal-submenu-link-hover-color: #187de4;
+$horizontal-submenu-link-hover-color: tint-color($primary, 40%);
 $horizontal-submenu-shadow-color: rgba(27, 27, 27, 0.1);
 
 // External library
@@ -329,4 +330,4 @@ $choices-highlight-bg:      lighten($card-bg, 5%);
 $swal-popup-bg:                 $sidebar-bg;
 $swal-popup-color:              $white;
 $swal-confirm-button-bg:        #3699ff;
-$swal-confirm-button-bg-hover:  #187de4;
+$swal-confirm-button-bg-hover:  shade-color($primary, 15%);
