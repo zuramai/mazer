@@ -8,6 +8,10 @@ Every number on the store pages comes from external data: a sample
 [`data.json`](src/assets/static/data/data.json), served either as a static file
 or through a **mock REST API**. Nothing is hard-coded in the HTML.
 
+**Live demo: <https://acme-store-admin.netlify.app/>**
+(hosted on Netlify; there the data comes from `data.json`, because a static host
+has no API. See [Deploy to Netlify](#deploy-to-netlify).)
+
 ![Dashboard](docs/screenshots/dashboard.png)
 
 | Orders, with the order details modal | Products in dark mode |
