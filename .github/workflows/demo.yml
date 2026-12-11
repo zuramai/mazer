@@ -1,9 +1,8 @@
 name: Deploy demo to docs
 
-# Will run on 2.0.0-rc.1 branch
+# Mazer's own demo deploy (GitHub Pages, "docs" branch). This fork deploys to
+# Netlify instead (see netlify.toml), so this runs only when started by hand.
 on:
-  push:
-    branches: [ "main" ]
   workflow_dispatch:
   
 jobs:

@@ -8,9 +8,10 @@
     "watch": "vite build --watch",
     "prod-rtl": "npm run build && rtl",
     "rtl": "rtlcss -d \"dist/assets/compiled/css\" -e \".rtl.css\" && find . -type f -name '*.rtl.rtl.css' -delete",
-    "prettify": "prettier --write 'dist/*.html'",
+    "prettify": "prettier --write \"dist/*.html\"",
     "zip": "bestzip template.zip dist/*",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "data": "node scripts/generate-data.mjs"
   },
   "author": "zuramai",
   "license": "MIT",
@@ -62,7 +63,7 @@
     "rater-js": "^1.0.1",
     "rtlcss": "^4.0.0",
     "simple-datatables": "^4.0.8",
-    "summernote": "0.8.20",
+    "summernote": "0.9.1",
     "sweetalert2": "^11.7.12",
     "tinymce": "^6.7.1",
     "toastify-js": "^1.12.0"
@@ -80,7 +81,7 @@
     "sass-loader": "^13.2.0",
     "vite": "5.0.2",
     "vite-plugin-nunjucks": "^0.2.0",
-    "vite-plugin-static-copy": "^0.13.1"
+    "vite-plugin-static-copy": "^0.17.1"
   },
   "release-it": {
     "hooks": {

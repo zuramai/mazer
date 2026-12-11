@@ -2,8 +2,11 @@
 .DS_Store
 /node_modules
 
-# ignore code scanning from package-lock
-package-lock.json
+# package-lock.json is committed on purpose: npm is the only package manager,
+# so every install (and the Netlify build) gets the tested versions.
+
+# Netlify CLI local settings
+.netlify
 
 dist.zip
 .yarn/*

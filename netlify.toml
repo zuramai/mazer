@@ -1,0 +1,23 @@
+# Netlify settings. Netlify reads this file on every deploy, so nothing has to
+# be set by hand in the Netlify dashboard.
+#
+# Node version: taken from .nvmrc (Vite 5 needs Node 18 or newer).
+# Install: Netlify sees package-lock.json and runs npm install.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Netlify serves static files only: there is no /api here (the mock API in
+  # mock-api.js runs only with `npm run dev` and `npm run preview`).
+  # So the pages read data.json directly instead of asking /api first.
+  # See src/assets/js/store/api.js.
+  VITE_DATA_SOURCE = "json"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"

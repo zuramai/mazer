@@ -1,0 +1,77 @@
+{% set title = 'Orders' %}
+{% set filename = 'orders.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Orders</h3>
+                <p class="text-subtitle text-muted">Search, filter and update customer orders.</p>
+            </div>
+            <div class="col-12 col-md-6 order-md-2 order-first">
+                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Orders</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <div id="page-alert"></div>
+    <section class="card">
+        <div class="card-header pb-3">
+            <div class="filter-pills" id="status-filters" role="group" aria-label="Filter by status">
+                <span class="placeholder-glow w-50"><span class="placeholder col-12" style="height: 2rem"></span></span>
+            </div>
+        </div>
+        <div class="card-body">
+            <form class="row g-2 align-items-end mb-3" id="order-filters" role="search">
+                <div class="col-12 col-lg-5">
+                    <label for="order-search" class="form-label small text-muted mb-1">Search</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                        <input type="search" class="form-control" id="order-search" placeholder="Order ID, customer or email" autocomplete="off">
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <label for="order-period" class="form-label small text-muted mb-1">Placed</label>
+                    <select class="form-select" id="order-period">
+                        <option value="">Any time</option>
+                        <option value="7d">Last 7 days</option>
+                        <option value="30d">Last 30 days</option>
+                        <option value="90d">Last 90 days</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <label for="order-page-size" class="form-label small text-muted mb-1">Rows per page</label>
+                    <select class="form-select" id="order-page-size">
+                        <option>10</option>
+                        <option>25</option>
+                        <option>50</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-4 col-lg-2">
+                    <button type="button" class="btn btn-light-primary w-100" id="export-csv" disabled>
+                        <i class="bi bi-download me-1" aria-hidden="true"></i>Export CSV
+                    </button>
+                </div>
+            </form>
+            <div id="active-filters" class="mb-2"></div>
+            <div id="orders-table">
+                <div class="placeholder-glow"><span class="placeholder skeleton-block w-100" style="height: 420px"></span></div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/js/store/pages/orders.js" type="module"></script>
+{% endblock %}
