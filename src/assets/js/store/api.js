@@ -8,6 +8,9 @@
 //
 // Default is "auto": ask the API first, and if it is not there (for example on
 // static hosting such as GitHub Pages) use data.json instead.
+// A build can change the default with the VITE_DATA_SOURCE environment variable.
+// The Netlify build sets it to "json" (see netlify.toml): a static host has no API,
+// so there is no point in asking it first.
 // Force a source with ?source=api, ?source=json or ?source=auto in the URL;
 // the choice is kept for the rest of the browser session.
 
@@ -15,6 +18,8 @@ const JSON_URL = 'assets/static/data/data.json'
 const API_BASE = 'api'
 const SOURCES = ['auto', 'api', 'json']
 const SOURCE_KEY = 'acme:data-source'
+// Vite replaces import.meta.env.VITE_* with its value at build time.
+const DEFAULT_SOURCE = SOURCES.includes(import.meta.env.VITE_DATA_SOURCE) ? import.meta.env.VITE_DATA_SOURCE : 'auto'
 
 export const SOURCE_LABELS = { api: 'API', json: 'data.json' }
 
@@ -33,7 +38,7 @@ function preferredSource() {
         return fromUrl
     }
     const saved = sessionStorage.getItem(SOURCE_KEY)
-    return SOURCES.includes(saved) ? saved : 'auto'
+    return SOURCES.includes(saved) ? saved : DEFAULT_SOURCE
 }
 
 async function fetchJson(url, options = {}) {

@@ -37,7 +37,9 @@ or through a **mock REST API**. Nothing is hard-coded in the HTML.
 
 ## 1. Quick start
 
-You need **Node.js 18 or newer** (Vite 5 needs it) and npm.
+You need **Node.js 18 or newer** (Vite 5 needs it; 22 is tested, see
+[`.nvmrc`](.nvmrc)) and **npm**. npm is the only package manager:
+`package-lock.json` is committed, so every install gets the tested versions.
 
 ```bash
 git clone https://github.com/nadeemshabir/mazer.git
@@ -61,6 +63,27 @@ Other commands:
 > Browsers block `fetch()` there, so the pages show a "Could not load data"
 > message. Use `npm run dev` or `npm run preview`.
 
+### Deploy to Netlify
+
+All settings are in [`netlify.toml`](netlify.toml), so nothing has to be typed
+into the Netlify dashboard:
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Publish directory | `dist` |
+| Node version | 22, from `.nvmrc` |
+| `VITE_DATA_SOURCE` | `json`: Netlify only serves files, so the pages read `data.json` directly (see [4.1](#41-two-interchangeable-sources)) |
+| Headers | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` |
+
+Steps:
+
+1. In Netlify: **Add new site → Import an existing project → GitHub**.
+2. Pick this repository. Netlify fills in the settings from `netlify.toml`.
+3. Click **Deploy**. The build takes a few minutes (Mazer has many demo pages).
+
+Every push to `main` then deploys again.
+
 ---
 
 ## 2. What I changed
@@ -73,6 +96,7 @@ Other commands:
 | **New components** | KPI cards with trend chips, reusable data table, order details modal, customer side panel (offcanvas), product cards, filter pills, toasts, loading skeletons, error and empty states. | `assets/scss/components/_store.scss`, `assets/js/store/` |
 | **Pages** | Dashboard rebuilt; Orders, Products and Customers added. | `index.html`, `orders.html`, `products.html`, `customers.html` |
 | **Data** | Sample `data.json`, its generator script, and a mock REST API (Vite plugin). | `src/assets/static/data/data.json`, `scripts/generate-data.mjs`, `mock-api.js` |
+| **Deploy** | Netlify settings, a fixed Node version, and npm as the only package manager (`package-lock.json` committed, the old `yarn.lock` removed). | `netlify.toml`, `.nvmrc`, `package-lock.json` |
 
 The original Mazer demo pages (components, forms, tables, charts…) are kept
 under **"Mazer UI Kit"** in the sidebar. They pick up the new colours and top bar.
@@ -133,11 +157,17 @@ return the **same shapes** from either source:
 | Source | When it is used | How it works |
 |---|---|---|
 | **Mock REST API** (`/api/...`) | `npm run dev` and `npm run preview` | [`mock-api.js`](mock-api.js) is a Vite plugin. It reads `data.json` and answers HTTP requests. |
-| **Static `data.json`** | Static hosting (for example GitHub Pages), where there is no API | `api.js` downloads the file once and answers every call from memory. |
+| **Static `data.json`** | Static hosting (Netlify, GitHub Pages…), where there is no API | `api.js` downloads the file once and answers every call from memory. |
 
 **Which one is used?** By default `auto`: `api.js` tries the API first. If the
 API is not there, it uses `data.json`. The badge in the top bar shows the
-result. You can force a source in the URL:
+result.
+
+A build can change the default with the `VITE_DATA_SOURCE` environment
+variable (`auto`, `api` or `json`). The Netlify build sets `json`, because a
+static host has no API, so asking it first would only fail.
+
+You can also force a source in the URL:
 
 - `?source=api` — API only (shows an error if the API is missing)
 - `?source=json` — `data.json` only
@@ -326,9 +356,12 @@ scripted checks in a headless Chrome. I did not commit the scripts.
   database.
 - **No login.** The user in the top bar comes from `data.json`. "Log out"
   goes to Mazer's demo login page.
-- **One expected console message on static hosting:** with no API, the first
-  `/api/store` check returns 404 before the fallback to `data.json`. Browsers
-  always log failed requests. Use `?source=json` to skip the check.
+- **No API on Netlify.** The live site reads `data.json`, so `?source=api`
+  shows the "Could not load data" error there. The API runs only with
+  `npm run dev` and `npm run preview`.
+- **Other static hosts** (not Netlify) build with the default `auto`. There the
+  first `/api/store` check returns 404 before the fallback to `data.json`, and
+  the browser logs it. Build with `VITE_DATA_SOURCE=json` to skip the check.
 - **Dates are shown in UTC** (`store.timezone`), to match the data set's "today".
 - **Currency rules:** the VIP threshold ($1,000) assumes USD, the store's currency.
 - **Other layouts:** the "Horizontal" and "Vertical navbar" demo layouts keep
@@ -337,8 +370,9 @@ scripted checks in a headless Chrome. I did not commit the scripts.
   - `npm audit` reports vulnerabilities in old build-time dependencies.
   - The `Dockerfile` uses Node 16 (too old for Vite 5) and runs `npm run dev`.
     I did not change or test it.
-  - `yarn.lock` was not regenerated. npm is the tested path; with yarn, the
-    two upgraded packages are resolved fresh on install.
+- **Mazer's GitHub Action `demo.yml`** (it publishes the demo to GitHub Pages
+  with yarn) now runs only when started by hand. This fork deploys to Netlify.
+  It was not run or tested.
 
 ---
 
